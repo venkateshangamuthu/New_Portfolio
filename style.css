@@ -84,8 +84,34 @@ h3{font-size:24px;letter-spacing:-.035em}
 details{border-bottom:1px solid #333;padding:20px 0}
 summary{cursor:pointer}
 #Contact{text-align:center;background:radial-gradient(ellipse at bottom,#61051b,transparent 70%);padding:100px 15px}
-#Contact h2{font-size:9vw;text-transform:uppercase;font-family:Impact,Arial,sans-serif}
-#Contact .actions{justify-content:center;gap:26px}
+#Contact h2{
+ font:400 clamp(26px,8vw,138px)/1.14 Impact,"Arial Narrow",Arial,sans-serif;
+ text-transform:uppercase;letter-spacing:.052em;word-spacing:.07em;
+ font-synthesis:none;margin:24px auto 38px;text-wrap:balance
+}
+#Contact .actions,#Contact .emailActions div{justify-content:center;gap:12px}
+#Contact .actions{margin-top:16px}
+#Contact .emailActions{gap:16px}
+#Contact :is(a,button){
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:44px;padding:11px 21px;border-radius:50px;
+ border:1px solid #ffffff38;background:rgba(255,255,255,.045);
+ color:#fff4f5;font-size:15px;line-height:1.4;
+ transition:background .25s,border-color .25s,transform .25s,box-shadow .25s
+}
+#Contact .gmail{font-size:clamp(14px,1.45vw,21px);padding:15px 25px;flex-wrap:nowrap}
+#Contact .emailActions div>*{font-size:13px;color:#e2cbd1;border-color:#ffffff24;background:transparent}
+#Contact :is(a,button):is(:hover,:focus-visible){
+ background:#ff304922;border-color:#ff7187;box-shadow:0 6px 24px #ff173221;transform:translateY(-3px)
+}
+@media(max-width:560px){
+ #Contact{padding:76px 12px}
+ #Contact h2{font-size:clamp(32px,11vw,58px);max-width:90%;margin:18px auto 28px}
+ #Contact .actions,#Contact .emailActions div{gap:7px}
+ #Contact :is(a,button){padding:10px 12px;font-size:13px;gap:6px}
+ #Contact .gmail{padding:13px 12px;font-size:clamp(12px,3.7vw,16px)}
+ #Contact .gmail svg{width:17px}
+}
 dialog{max-width:min(550px,92vw);background:#161418;color:white;border:1px solid #ffffff29;border-radius:18px;padding:28px}
 dialog article{border:none}
 dialog::backdrop{background:#050306bb;backdrop-filter:blur(9px)}
